@@ -154,6 +154,35 @@ tbody tr:last-child td{border-bottom:0}
 footer{padding:24px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 12px;border-radius:7px;border:1px solid var(--line-strong);background:var(--field);cursor:pointer;font-size:13px;font-weight:550;align-self:flex-start}
 .btn:hover{background:var(--hover)}
+
+.where{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;width:100%;text-align:left;border:0;background:none;padding:0;cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);min-height:28px}
+.where .where-a{margin-left:auto;color:var(--accent-text);font-weight:550;font-size:12.5px;display:inline-flex;align-items:center;gap:4px}
+.where .where-a::after{content:"›";font-size:15px;line-height:1}
+.where:hover .where-a{text-decoration:underline}
+dialog.pop{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0;width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.pop::backdrop{background:rgba(2,20,46,.55)}
+.pop-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:1}
+.pop-h h3{font-size:15.5px;font-weight:600}
+.pop-x{margin-left:auto;width:36px;height:36px;border-radius:7px;border:1px solid var(--line-strong);background:var(--field);cursor:pointer;font-size:18px;line-height:1;flex:none}
+.pop-x:hover{background:var(--hover)}
+.pop-b{padding:14px 16px 18px;display:flex;flex-direction:column;gap:14px}
+.fig{border:1px solid var(--line);border-radius:8px;overflow-x:auto;background:var(--bg-subtle)}
+.fig svg{display:block;min-width:640px;width:100%;height:auto}
+.fig-c{font-size:12.5px;color:var(--muted)}
+.refs{display:flex;flex-direction:column;gap:8px}
+.ref{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:inherit;min-height:44px}
+.ref:hover{border-color:var(--accent)}
+.ref .rt{font-weight:600;color:var(--ink)}
+.ref .rd{font-size:12.5px;color:var(--muted);display:block}
+.ref .rp{margin-left:auto;color:var(--accent-text);font-weight:550;font-size:12.5px;white-space:nowrap}
+svg .bx{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.2}
+svg .bx.hi{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+svg .bx.bad{fill:var(--red-soft);stroke:var(--red);stroke-width:2}
+svg .bx.warn{fill:var(--amber-soft);stroke:var(--amber);stroke-width:2}
+svg .ln{stroke:var(--faint);stroke-width:1.4;fill:none}
+svg text{font-family:var(--font-ui);fill:var(--ink);font-size:11.5px}
+svg text.id{font-family:var(--font-mono);font-weight:600;font-size:11.5px}
+svg text.sm{fill:var(--muted);font-size:10.5px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -240,7 +269,7 @@ footer{padding:24px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-di
   </div>
 
   <div class="card-sec">
-    <div class="sec-t">Où regarder : tableau de sortie DC (manuel, tableau 14)</div>
+    <button type="button" class="where" data-pop="dc"><span>Où regarder : tableau de sortie DC</span><span class="where-a">Voir le schéma et les pages du manuel</span></button>
     <dl class="kv">
       <dt>-FC2</dt><dd>Fusibles de la sortie DC 2</dd>
       <dt>-QB3.1, -QB3.2</dt><dd>Contacteurs de la sortie DC 2</dd>
@@ -299,7 +328,7 @@ OCPP connectorId 2 : Output relay minus welded (161)</pre>
   </div>
 
   <div class="card-sec">
-    <div class="sec-t">Où regarder : tableau d'entrée AC (manuel, tableau 12)</div>
+    <button type="button" class="where" data-pop="ac"><span>Où regarder : tableau d'entrée AC</span><span class="where-a">Voir le schéma et les pages du manuel</span></button>
     <dl class="kv">
       <dt>-FA1</dt><dd>Protection foudre et filtre CEM. Le manuel indique un parafoudre combiné type 1 + 2 + 3 monté d'origine.</dd>
       <dt>Modèle</dt><dd>La configuration de la borne indique <span class="mono">DvaEmob</span>, soit un DEHNvap EMOB de DEHN. Voyant vert ou rouge en façade, contact de télésignalisation (bornes 11, 12, 14).</dd>
@@ -363,7 +392,7 @@ OCPP connectorId 2 : Output relay minus welded (161)</pre>
   </div>
 
   <div class="card-sec">
-    <div class="sec-t">Où regarder (manuel, tableaux 6 et 12, chapitre 2.5.1)</div>
+    <button type="button" class="where" data-pop="stack"><span>Où regarder : modules de puissance</span><span class="where-a">Voir le schéma et les pages du manuel</span></button>
     <dl class="kv">
       <dt>-TB2 à -TB5</dt><dd>Modules de puissance (Power-Stacks), 75 kW chacun, 95 kg, montage enfichable</dd>
       <dt>-QA1 à -QA4</dt><dd>Disjoncteurs 125 A tripolaires, un par module</dd>
@@ -468,6 +497,16 @@ Numéros de série cités dans les logs : 34301, 35228, 33982. Le 33985 n'y figu
 </footer>
 
 </div>
+
+<dialog class="pop" id="pop" aria-labelledby="pop-t">
+  <div class="pop-h"><h3 id="pop-t"></h3><button type="button" class="pop-x" id="pop-x" aria-label="Fermer">×</button></div>
+  <div class="pop-b">
+    <div class="fig" id="pop-fig"></div>
+    <p class="fig-c" id="pop-cap"></p>
+    <div class="refs" id="pop-refs"></div>
+    <p class="fig-c">Les schémas ci-dessus sont des schémas de principe dessinés par Evimo à partir des tableaux du manuel. Les figures et photos d'origine sont dans le manuel alpitronic : chaque lien ouvre la page correspondante dans un nouvel onglet.</p>
+  </div>
+</dialog>
 <script>
 (function(){
   var KEY='evimo-fiche-hyc300-22BZ2980B';
@@ -498,6 +537,88 @@ Numéros de série cités dans les logs : 34301, 35228, 33982. Le 33985 n'y figu
     count();
   });
   count();
+
+  /* Pop-up « Où regarder » */
+  var MAN='https://www.manualslib.com/manual/2176994/Alpitronic-Hypercharger-Hyc-150.html?page=';
+  function box(x,y,w,h,id,l1,l2,cls){
+    return '<rect class="bx '+(cls||'')+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6"></rect>'+
+      '<text class="id" x="'+(x+w/2)+'" y="'+(y+17)+'" text-anchor="middle">'+id+'</text>'+
+      '<text class="sm" x="'+(x+w/2)+'" y="'+(y+31)+'" text-anchor="middle">'+l1+'</text>'+
+      (l2?'<text class="sm" x="'+(x+w/2)+'" y="'+(y+43)+'" text-anchor="middle">'+l2+'</text>':'');
+  }
+  function chain(hi){
+    function c(k){return hi.indexOf(k)>=0?'hi':'';}
+    var h=40,g='';
+    g+='<path class="ln" d="M70 50H100M190 50H220M320 50H350M470 50H500"></path>';
+    g+='<path class="ln" d="M205 50V112"></path>';
+    g+='<path class="ln" d="M560 70V140M560 140H40M40 140V165M40 165H60M40 140V235M40 235H60"></path>';
+    g+='<path class="ln" d="M170 185H200M320 185H350M450 185H480M590 185H612"></path>';
+    g+='<path class="ln" d="M170 255H200M320 255H350M450 255H480M590 255H612"></path>';
+    g+=box(10,30,60,h,'Réseau','3 ph + N','');
+    g+=box(100,30,90,h,'-QB1','interrupteur','','');
+    g+=box(160,112,90,52,'-FA1','parafoudre','vers la terre',c('FA1'));
+    g+=box(220,30,100,h,'-QA1 à -QA4','disjoncteurs','',c('QA'));
+    g+=box(350,30,120,h,'-TB2 à -TB5','modules S1 à S4','',c('MOD'));
+    g+=box(500,30,120,h,'Mise en parallèle','contacteurs DC','','');
+    g+=box(60,165,110,h,'-FC1','fusibles','','');
+    g+=box(200,165,120,h,'-QB2.1, -QB2.2','contacteurs','','');
+    g+=box(350,165,100,h,'-BE1','compteur DC','','');
+    g+=box(480,165,110,h,'-XD3','barres DC','','');
+    g+=box(60,235,110,h,'-FC2','fusibles',' ',c('FC2'));
+    g+=box(200,235,120,h,'-QB3.1, -QB3.2','contacteurs','',c('QB3'));
+    g+=box(350,235,100,h,'-BE2','compteur DC','',c('BE2'));
+    g+=box(480,235,110,h,'-XD4','barres DC','',c('XD4'));
+    g+='<text x="618" y="182">Sortie 1</text><text class="sm" x="618" y="196">câble XD7</text>';
+    g+='<text x="618" y="252">Sortie 2</text><text class="sm" x="618" y="266">câble XD8</text>';
+    return '<svg viewBox="0 0 690 290" role="img" aria-label="Schéma de principe de la borne, composants concernés en bleu">'+g+'</svg>';
+  }
+  function slots(){
+    var d=[['S4','33982','En service',''],['S3','34301','Défaut intermittent','warn'],['S2','35228','En service',''],['S1','33985','Ne communique plus','bad']],g='';
+    d.forEach(function(m,i){
+      var x=20+i*165;
+      g+='<rect class="bx '+m[3]+'" x="'+x+'" y="34" width="150" height="150" rx="8"></rect>';
+      g+='<text x="'+(x+75)+'" y="80" text-anchor="middle" style="font-size:26px;font-weight:650">'+m[0]+'</text>';
+      g+='<text class="id" x="'+(x+75)+'" y="112" text-anchor="middle">SN '+m[1]+'</text>';
+      g+='<text class="sm" x="'+(x+75)+'" y="134" text-anchor="middle">'+m[2]+'</text>';
+    });
+    g+='<text class="sm" x="20" y="20">Gauche</text><text class="sm" x="670" y="20" text-anchor="end">Droite</text>';
+    g+='<text class="sm" x="345" y="206" text-anchor="middle">Vue de face, porte ouverte. Chaque module a son disjoncteur (-QA1 à -QA4) et 4 LED d\'état.</text>';
+    return '<svg viewBox="0 0 690 216" role="img" aria-label="Les quatre emplacements de modules, de S4 à gauche à S1 à droite">'+g+'</svg>';
+  }
+  var POPS={
+    dc:{t:'Sortie DC 2 : où sont les composants',fig:function(){return chain(['FC2','QB3','BE2','XD4']);},
+      cap:'En bleu, la branche de la sortie 2 à contrôler. Schéma de principe : l\'ordre exact des éléments se lit sur le schéma électrique du manuel.',
+      refs:[['Vues du tableau de sortie DC','Figures 24 et 25 : emplacement physique des fusibles, contacteurs et barres',37],
+            ['Liste des repères du tableau de sortie DC','Tableau 14 : -FC2, -QB3.1, -QB3.2, -BE2, -XD4.1, -XD4.2',38],
+            ['Schéma électrique de la HYC300','Figure 51',64]]},
+    ac:{t:'Parafoudre : où il se trouve',fig:function(){return chain(['FA1']);},
+      cap:'En bleu, le parafoudre -FA1 : en dérivation sur l\'arrivée réseau, en amont des modules. Il ne voit pas le côté véhicule.',
+      refs:[['Tableau d\'entrée AC de la HYC300','Figure 20 et tableau 12 : emplacement et repère -FA1',34],
+            ['Vue interne de l\'armoire','Figure 14',27],
+            ['Contrôle du parafoudre en maintenance','Figure 80 : vérification de l\'indicateur de défaut',93],
+            ['Protection contre les surtensions','Chapitre 4.2.5',70]]},
+    stack:{t:'Modules de puissance : où ils se trouvent',fig:function(){return slots()+chain(['QA','MOD']);},
+      cap:'En haut, les emplacements tels que la borne les numérote. En bas, les modules et leurs disjoncteurs dans la chaîne de puissance.',
+      refs:[['Vue interne de l\'armoire','Figure 14 : position des modules',27],
+            ['Liste des repères de l\'armoire','Tableau 6 : -TB2 à -TB5, -QA1 à -QA4',28],
+            ['LED d\'état d\'un module','Figure 18',31],
+            ['Connexions AC et DC d\'un module','Figures 16 et 17, couple de serrage',30]]}
+  };
+  var pop=document.getElementById('pop');
+  function openPop(k){
+    var d=POPS[k]; if(!d) return;
+    document.getElementById('pop-t').textContent=d.t;
+    document.getElementById('pop-fig').innerHTML=d.fig();
+    document.getElementById('pop-cap').textContent=d.cap;
+    document.getElementById('pop-refs').innerHTML=d.refs.map(function(r){
+      return '<a class="ref" target="_blank" rel="noopener" href="'+MAN+r[2]+'"><span><span class="rt">'+r[0]+'</span><span class="rd">'+r[1]+'</span></span><span class="rp num">Manuel, page '+r[2]+' ›</span></a>';
+    }).join('');
+    if(pop.showModal){ try{pop.showModal();}catch(e){pop.setAttribute('open','');} } else { pop.setAttribute('open',''); }
+  }
+  function closePop(){ if(pop.close){pop.close();} else {pop.removeAttribute('open');} }
+  [].slice.call(document.querySelectorAll('.where')).forEach(function(b){ b.addEventListener('click',function(){openPop(b.dataset.pop);}); });
+  document.getElementById('pop-x').addEventListener('click',closePop);
+  pop.addEventListener('click',function(e){ if(e.target===pop) closePop(); });
 })();
 </script>
 </body>
