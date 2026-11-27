@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Fiche d'intervention HYC300 Carentan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design system Evimo : sobre, traits fins, un seul bleu vif, états en petite dose.
+   Mise en page : une colonne de cartes, sommaire collant en haut, pensée pour le téléphone du technicien. */
+:root{
+  --bg:#FFFFFF; --bg-subtle:#FAFAFA; --surface:#FFFFFF; --field:#FFFFFF; --hover:#F2F2F3;
+  --line:#E8E8EA; --line-strong:#D4D4D8;
+  --ink:#02142E; --ink-2:#3A4658; --muted:#6B7280; --faint:#A1A1AA;
+  --accent:#0059FF; --accent-text:#0047CC; --accent-soft:#E8F0FF; --accent-ink:#FFFFFF;
+  --red:#E5484D; --red-text:#C62A2F; --red-soft:#FFEFEF;
+  --amber:#F5A524; --amber-text:#8F5A00; --amber-soft:#FFF4D6;
+  --green:#30A46C; --green-text:#18794E; --green-soft:#E6F6EC;
+  --code-bg:#0F1720; --code-ink:#D7DEE8;
+  --shadow:0 1px 2px rgba(2,20,46,.04);
+  --font-ui:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A0A0A; --bg-subtle:#111111; --surface:#141414; --field:#1C1C1C; --hover:#222222;
+    --line:#262626; --line-strong:#383838;
+    --ink:#F2F2F2; --ink-2:#C9C9C9; --muted:#9A9A9A; --faint:#6A6A6A;
+    --accent:#2F74FF; --accent-text:#8DB4FF; --accent-soft:#0F2247; --accent-ink:#FFFFFF;
+    --red:#E5484D; --red-text:#FF9592; --red-soft:#3B1219;
+    --amber:#F5A524; --amber-text:#FFCA6B; --amber-soft:#33250A;
+    --green:#30A46C; --green-text:#6FD3A0; --green-soft:#0F2E21;
+    --code-bg:#1C1C1C; --code-ink:#D7DEE8;
+    --shadow:none;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A0A0A; --bg-subtle:#111111; --surface:#141414; --field:#1C1C1C; --hover:#222222;
+  --line:#262626; --line-strong:#383838;
+  --ink:#F2F2F2; --ink-2:#C9C9C9; --muted:#9A9A9A; --faint:#6A6A6A;
+  --accent:#2F74FF; --accent-text:#8DB4FF; --accent-soft:#0F2247; --accent-ink:#FFFFFF;
+  --red:#E5484D; --red-text:#FF9592; --red-soft:#3B1219;
+  --amber:#F5A524; --amber-text:#FFCA6B; --amber-soft:#33250A;
+  --green:#30A46C; --green-text:#6FD3A0; --green-soft:#0F2E21;
+  --code-bg:#1C1C1C; --code-ink:#D7DEE8;
+  --shadow:none;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.012em;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent-text)}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--font-mono);font-size:.9em}
+.muted{color:var(--muted)}
+
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 64px}
+header.top{padding:28px 0 18px;display:flex;flex-direction:column;gap:10px}
+.brand{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+h1{font-size:25px;font-weight:650}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--muted)}
+.meta span + span::before{content:"·";margin-right:10px;color:var(--faint)}
+
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -20px;padding:0 20px}
+.toc-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{padding:12px 10px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.toc a:hover{color:var(--ink)}
+.toc .prog{margin-left:auto;padding-left:12px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.toc .prog b{color:var(--ink);font-weight:600}
+
+main{display:flex;flex-direction:column;gap:18px;padding-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);min-width:0}
+.card-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.card-h h2{font-size:16px;font-weight:600}
+.card-h .push{margin-left:auto}
+.card-sec{padding:14px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;min-width:0}
+.card-h + .card-sec{border-top:0}
+.sec-t{font-size:12px;font-weight:600;color:var(--muted);text-transform:none}
+.n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12.5px;font-weight:650}
+
+.st{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--faint)}
+.dot.red{background:var(--red)} .dot.amber{background:var(--amber)} .dot.green{background:var(--green)}
+
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.sum a{display:flex;flex-direction:column;gap:6px;padding:14px 16px;text-decoration:none;color:inherit;border-left:1px solid var(--line)}
+.sum a:first-child{border-left:0}
+.sum a:hover{background:var(--hover)}
+.sum .t{font-weight:600;font-size:14.5px;color:var(--ink)}
+.sum .d{font-size:13px;color:var(--ink-2)}
+@media (max-width:640px){.sum{grid-template-columns:1fr}.sum a{border-left:0;border-top:1px solid var(--line)}.sum a:first-child{border-top:0}}
+
+ul.facts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
+ul.facts b{color:var(--ink);font-weight:600}
+
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0;font-size:13.5px}
+.kv dt{font-family:var(--font-mono);font-size:12.5px;color:var(--ink);white-space:nowrap;padding-top:1px}
+.kv dd{margin:0;color:var(--ink-2);min-width:0;overflow-wrap:anywhere}
+
+.checks{display:flex;flex-direction:column}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer;min-height:44px}
+.chk:first-child{border-top:0}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--field);margin:1px 0 0;cursor:pointer;display:grid;place-items:center}
+.chk input:checked{background:var(--accent);border-color:var(--accent)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid var(--accent-ink);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk span{color:var(--ink-2)}
+.chk span b{color:var(--ink);font-weight:600}
+.chk input:checked + span{color:var(--muted)}
+.chk input:checked + span b{color:var(--muted)}
+
+.outs{display:flex;flex-direction:column;gap:8px}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 16px;text-align:left;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer}
+.out:hover{border-color:var(--line-strong)}
+.out .if{font-weight:600;color:var(--ink)}
+.out .then{color:var(--ink-2)}
+.out[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.out[aria-pressed="true"] .if::before{content:"Constaté · ";color:var(--accent-text)}
+@media (max-width:640px){.out{grid-template-columns:1fr}}
+.hint{font-size:12.5px;color:var(--muted)}
+
+.note{display:flex;gap:10px;padding:10px 12px;border-radius:8px;font-size:13.5px}
+.note.warn{background:var(--amber-soft);color:var(--amber-text)}
+.note.danger{background:var(--red-soft);color:var(--red-text)}
+.note.info{background:var(--accent-soft);color:var(--accent-text)}
+.note b{font-weight:600}
+
+details{border-top:1px solid var(--line)}
+details summary{padding:12px 16px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);list-style:none;display:flex;align-items:center;gap:6px;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"›";display:inline-block;transition:transform .12s;font-size:16px;line-height:1}
+details[open] summary::before{transform:rotate(90deg)}
+details summary:hover{color:var(--ink)}
+.code{margin:0 16px 16px;font-family:var(--font-mono);font-size:11.5px;line-height:1.6;background:var(--code-bg);color:var(--code-ink);padding:12px 14px;border-radius:8px;overflow-x:auto;white-space:pre}
+
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{font-size:12px;font-weight:500;color:var(--muted);text-align:left;padding:9px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+td:first-child{color:var(--ink);font-weight:500}
+tbody tr:last-child td{border-bottom:0}
+.tag{font-size:11.5px;font-weight:550;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.tag.todo{color:var(--amber-text);background:var(--amber-soft)}
+.tag.ok{color:var(--green-text);background:var(--green-soft)}
+
+footer{padding:24px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 12px;border-radius:7px;border:1px solid var(--line-strong);background:var(--field);cursor:pointer;font-size:13px;font-weight:550;align-self:flex-start}
+.btn:hover{background:var(--hover)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">Evimo · Fiche d'intervention</div>
+  <h1>Alpitronic HYC300, Carentan-les-Marais</h1>
+  <div class="meta">
+    <span>Station multi-énergies</span>
+    <span class="num">N° de série HYC_300_22BZ2980B</span>
+    <span class="num">Firmware hyc_v2.5.0</span>
+    <span class="num">Logs analysés du 28/10 au 27/11/2026</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sommaire">
+  <div class="toc-in">
+    <a href="#resume">Résumé</a>
+    <a href="#securite">Sécurité</a>
+    <a href="#sortie-2">1 · Sortie DC 2</a>
+    <a href="#parafoudre">2 · Parafoudre</a>
+    <a href="#module">3 · Modules</a>
+    <a href="#pieces">Pièces</a>
+    <span class="prog num" aria-live="polite"><b id="done">0</b> / <span id="total">0</span> contrôles</span>
+  </div>
+</nav>
+
+<main>
+
+<!-- RÉSUMÉ -->
+<section class="card" id="resume">
+  <div class="card-h"><h2>Ce que montrent les logs</h2></div>
+  <div class="sum">
+    <a href="#sortie-2">
+      <span class="st"><i class="dot red"></i>Hors service depuis le 04/11</span>
+      <span class="t">1 · Sortie DC 2 (CCS1)</span>
+      <span class="d">166 tentatives de charge, 0 Wh délivré. Le circuit de sortie s'est ouvert sous 480 A.</span>
+    </a>
+    <a href="#parafoudre">
+      <span class="st"><i class="dot amber"></i>En défaut depuis le 20/11</span>
+      <span class="t">2 · Parafoudre</span>
+      <span class="d">Erreur 39 permanente sur les deux sorties. La borne charge, mais n'est plus protégée.</span>
+    </a>
+    <a href="#module">
+      <span class="st"><i class="dot red"></i>1 module sur 4 absent</span>
+      <span class="t">3 · Modules de puissance S1 et S3</span>
+      <span class="d">S1 (SN 33985) ne communique plus : puissance plafonnée à 225 kW. S3 (SN 34301) a coupé une charge le 17/11.</span>
+    </a>
+  </div>
+  <div class="card-sec">
+    <p class="muted">La sortie 1 (CCS0) fonctionne : 126 sessions réussies et 3 885 kWh depuis le 4 novembre. Les heures citées dans cette fiche sont en UTC, comme dans les logs de la borne (heure locale = UTC + 1).</p>
+  </div>
+</section>
+
+<!-- SÉCURITÉ -->
+<section class="card" id="securite">
+  <div class="card-h"><h2>Avant d'ouvrir la borne</h2><span class="push muted" style="font-size:12.5px">Manuel alpitronic, chapitre 1.3</span></div>
+  <div class="card-sec">
+    <div class="note danger"><span><b>Jusqu'à 1000 V DC peuvent rester présents dans l'armoire, même tous les disjoncteurs coupés.</b> Le manuel réserve le démontage, la réparation et le remplacement de composants aux techniciens certifiés hypercharger.</span></div>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="s1"><span><b>Couper l'alimentation en amont</b> (interrupteur de groupe externe), puis l'interrupteur principal <span class="mono">-QB1</span> de la borne, poignée sur 0.</span></label>
+      <label class="chk"><input type="checkbox" id="s2"><span><b>Vérifier l'absence de tension</b> avant toute intervention.</span></label>
+      <label class="chk"><input type="checkbox" id="s3"><span><b>Attendre 5 minutes</b> après la mise hors tension des modules de puissance : c'est le temps de décharge indiqué par le manuel avant d'ouvrir.</span></label>
+      <label class="chk"><input type="checkbox" id="s4"><span><b>Laisser refroidir</b> : les modules, le système de refroidissement et les conducteurs restent chauds longtemps après la coupure.</span></label>
+      <label class="chk"><input type="checkbox" id="s5"><span><b>Protection ESD</b> (bracelet de mise à la terre) pour toute manipulation près des cartes électroniques.</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- 1. SORTIE DC 2 -->
+<section class="card" id="sortie-2">
+  <div class="card-h"><span class="n">1</span><h2>Sortie DC 2 (CCS1, connecteur OCPP 2)</h2><span class="push st"><i class="dot red"></i>Hors service</span></div>
+
+  <div class="card-sec">
+    <div class="sec-t">Diagnostic</div>
+    <ul class="facts">
+      <li><b>Le 04/11 à 11:36:24</b>, en pleine charge à 480 A, le courant tombe à 0 A d'un coup pendant que la tension monte à la consigne (416 V). Le circuit s'est ouvert sous charge.</li>
+      <li><b>Depuis</b>, la borne affiche la tension demandée en précharge (par exemple 351 V pour 349,7 V), mais le véhicule ne la valide jamais : 9 à 56 messages de précharge, contre 1 à 4 sur la sortie saine. La tension n'arrive donc pas correctement jusqu'au véhicule.</li>
+      <li><b>Signes associés sur la même sortie</b> : « contactor P/M seems to be welded » (8 fois), écart d'environ 25 V entre mesure de tension primaire et secondaire (5 fois), « EV did not close contactors in time » (5 fois), et en OCPP le code 161 « Output relay minus welded ».</li>
+    </ul>
+    <div class="note warn"><span><b>À confirmer sur place :</b> CCS1 dans les logs correspond au connecteur OCPP 2. Je l'associe à la « sortie DC 2 » du manuel (câble <span class="mono">XD8</span>). Vérifier que c'est bien le câble concerné avant de démonter.</span></div>
+  </div>
+
+  <div class="card-sec">
+    <div class="sec-t">Où regarder : tableau de sortie DC (manuel, tableau 14)</div>
+    <dl class="kv">
+      <dt>-FC2</dt><dd>Fusibles de la sortie DC 2</dd>
+      <dt>-QB3.1, -QB3.2</dt><dd>Contacteurs de la sortie DC 2</dd>
+      <dt>-BE2</dt><dd>Compteur DC de la sortie 2</dd>
+      <dt>-XD4.1, -XD4.2</dt><dd>Barres DC (pôle − et pôle +) vers le câble véhicule XD8</dd>
+      <dt>-KF3</dt><dd>Carte de commande CTRL_IO</dd>
+    </dl>
+  </div>
+
+  <div class="card-sec">
+    <div class="sec-t">Contrôles hors tension</div>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="a1"><span><b>Fusibles -FC2</b> : continuité de chaque fusible, traces de fusion ou d'échauffement.</span></label>
+      <label class="chk"><input type="checkbox" id="a2"><span><b>Contacteurs -QB3.1 et -QB3.2</b> : au repos, pas de continuité entre amont et aval de chaque pôle. Rechercher un contact collé, un contact détruit, des traces d'arc.</span></label>
+      <label class="chk"><input type="checkbox" id="a3"><span><b>Barres -XD4.1 et -XD4.2</b> : serrage des connexions, décoloration, traces de chauffe.</span></label>
+      <label class="chk"><input type="checkbox" id="a4"><span><b>Câble XD8</b> : continuité de chaque barre jusqu'à la broche DC+ et DC− du connecteur, état des broches.</span></label>
+      <label class="chk"><input type="checkbox" id="a5"><span><b>Isolement des broches DC</b> de la sortie 2 (contrôle prévu par le plan de maintenance du manuel).</span></label>
+    </div>
+  </div>
+
+  <div class="card-sec">
+    <div class="sec-t">Selon ce que vous trouvez</div>
+    <p class="hint">Touchez la ligne qui correspond à votre constat pour la marquer.</p>
+    <div class="outs" data-group="o1">
+      <button type="button" class="out" aria-pressed="false" data-k="o1a"><span class="if">Un fusible -FC2 est ouvert</span><span class="then">Cause la plus cohérente avec la coupure sous 480 A. Remplacer les fusibles, et contrôler quand même les contacteurs et le câble : un fusible ne fond pas sans raison.</span></button>
+      <button type="button" class="out" aria-pressed="false" data-k="o1b"><span class="if">Un contacteur -QB3.x est collé ou détruit</span><span class="then">Cohérent avec les alertes « welded ». Remplacement du contacteur selon les instructions de réparation alpitronic.</span></button>
+      <button type="button" class="out" aria-pressed="false" data-k="o1c"><span class="if">Le câble XD8 ou une broche est coupé ou brûlé</span><span class="then">Remplacement du câble de charge de la sortie 2.</span></button>
+      <button type="button" class="out" aria-pressed="false" data-k="o1d"><span class="if">Tout est bon en continuité</span><span class="then">Soupçonner la chaîne de mesure de tension de la sortie 2 (écart de 25 V relevé). Ouvrir un ticket au support alpitronic avec l'archive de diagnostic.</span></button>
+    </div>
+  </div>
+
+  <details>
+    <summary>Extraits de logs (résumés)</summary>
+<pre class="code">2026-11-04 11:36  [CCS1] target 417 V, 480 A · actual 377 V, 480 A   (charge normale)
+2026-11-04 11:36  [CCS1] actual 416 V, 0.0 A                          (ouverture brutale)
+2026-11-04 11:38  [CCS1] PreCharge : EV target 349.7 V · EVSE present 351 V, non validé
+[CCS1] [warning] contactor P seems to be welded
+[CCS1] [warning] Voltage deviation! (prim. meas. 691 V, sec. meas. 668 V)
+[CCS1] [error]   EV did not close contactors in time
+OCPP connectorId 2 : EmergencyStopCP_BeforeChargingLoop (200), 35 fois en 4 jours
+OCPP connectorId 2 : Output relay minus welded (161)</pre>
+  </details>
+</section>
+
+<!-- 2. PARAFOUDRE -->
+<section class="card" id="parafoudre">
+  <div class="card-h"><span class="n">2</span><h2>Parafoudre</h2><span class="push st"><i class="dot amber"></i>En défaut</span></div>
+
+  <div class="card-sec">
+    <div class="sec-t">Diagnostic</div>
+    <ul class="facts">
+      <li><b>Depuis le 20/11 à 08:39:55</b>, l'erreur « surge arrester error », code 39, revient à chaque retour au repos des deux sorties : 96 occurrences, la dernière le 27/11.</li>
+      <li><b>Elle apparaît au redémarrage qui suit environ 10 h sans aucun log</b> (19/11 22:37 au 20/11 08:39). Un événement réseau cette nuit-là est plausible, sans preuve dans les logs.</li>
+      <li><b>Ce défaut n'est jamais remonté en OCPP</b> : la supervision ne le voit pas.</li>
+    </ul>
+  </div>
+
+  <div class="card-sec">
+    <div class="sec-t">Où regarder : tableau d'entrée AC (manuel, tableau 12)</div>
+    <dl class="kv">
+      <dt>-FA1</dt><dd>Protection foudre et filtre CEM. Le manuel indique un parafoudre combiné type 1 + 2 + 3 monté d'origine.</dd>
+      <dt>Modèle</dt><dd>La configuration de la borne indique <span class="mono">DvaEmob</span>, soit un DEHNvap EMOB de DEHN. Voyant vert ou rouge en façade, contact de télésignalisation (bornes 11, 12, 14).</dd>
+    </dl>
+  </div>
+
+  <div class="card-sec">
+    <div class="sec-t">Contrôles</div>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="b1"><span><b>Voyant du parafoudre</b> : vert ou rouge. Le plan de maintenance alpitronic prévoit ce contrôle visuel chaque année.</span></label>
+      <label class="chk"><input type="checkbox" id="b2"><span><b>Étiquette</b> : relever la référence exacte. DVA EMOB 3P 255 FM (900 385) ou DVA EMOB M 3P 255 FM (900 585).</span></label>
+      <label class="chk"><input type="checkbox" id="b3"><span><b>Protection amont du parafoudre</b>, si le schéma de la borne en prévoit une : état, déclenchement.</span></label>
+      <label class="chk"><input type="checkbox" id="b4"><span><b>Contact de télésignalisation</b> : câblage et serrage jusqu'à la carte de commande.</span></label>
+      <label class="chk"><input type="checkbox" id="b5"><span><b>Liaison à la terre</b> : contrôle visuel et continuité. Le manuel insiste sur un raccordement à une prise de terre adaptée.</span></label>
+    </div>
+  </div>
+
+  <div class="card-sec">
+    <div class="sec-t">Selon ce que vous trouvez</div>
+    <p class="hint">Touchez la ligne qui correspond à votre constat pour la marquer.</p>
+    <div class="outs" data-group="o2">
+      <button type="button" class="out" aria-pressed="false" data-k="o2a"><span class="if">Voyant rouge, référence 900 385</span><span class="then">Remplacer le parafoudre complet. La fiche technique de ce modèle ne liste aucune cartouche de rechange.</span></button>
+      <button type="button" class="out" aria-pressed="false" data-k="o2b"><span class="if">Voyant rouge, référence 900 585 (version M)</span><span class="then">Version en deux parties, embase et module enfichable : le module seul peut être remplacé. Sa référence est à demander à DEHN.</span></button>
+      <button type="button" class="out" aria-pressed="false" data-k="o2c"><span class="if">Voyant vert</span><span class="then">Le parafoudre n'est peut-être pas en cause. Chercher du côté de la protection amont et du câblage du contact de télésignalisation.</span></button>
+    </div>
+  </div>
+
+  <details>
+    <summary>Extraits de logs (résumés)</summary>
+<pre class="code">Connector configuration (hypercharger.conf)
+ * Surge Arrester Type : "DvaEmob"
+2026-11-20 08:39:55 [CCS0] [error] [MAIN] surge arrester error (@ cable plug) | vendorErrorCode: 39
+2026-11-20 08:39:55 [CCS1] [error] [MAIN] surge arrester error (@ cable plug) | vendorErrorCode: 39
+... 96 occurrences jusqu'au 2026-11-27 06:12, aucune ligne « gone »</pre>
+  </details>
+</section>
+
+<!-- 3. MODULES DE PUISSANCE -->
+<section class="card" id="module">
+  <div class="card-h"><span class="n">3</span><h2>Modules de puissance : S1 muet, S3 en défaut intermittent</h2><span class="push st"><i class="dot red"></i>1 module absent</span></div>
+
+  <div class="card-sec">
+    <div class="sec-t">État des quatre emplacements</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Emplacement</th><th>N° de série</th><th>État</th><th>Ce qu'on a vu</th></tr></thead>
+        <tbody>
+          <tr><td>S1</td><td class="num">33985</td><td><span class="st"><i class="dot red"></i>Ne communique plus</span></td><td>Emplacement vide dans la page « Configure Stacks » de la borne, et aucun numéro en attente dans « Unsorted Stacks ». Jamais cité dans 30 jours de logs. Numéro de série indiqué par le technicien.</td></tr>
+          <tr><td>S2</td><td class="num">35228</td><td><span class="st"><i class="dot green"></i>En service</span></td><td>Avertissements <span class="mono">0x60</span> puis <span class="mono">0x40</span> pendant 3 minutes le 19/11 à 07:09, rien depuis.</td></tr>
+          <tr><td>S3</td><td class="num">34301</td><td><span class="st"><i class="dot amber"></i>Défaut intermittent</span></td><td>Erreur <span class="mono">error2 = 0x000a0000</span> le 17/11 à 15:56, session coupée à 65 kW. Avertissement <span class="mono">0x60</span> en continu le 26/11 de 10:50 à 16:21.</td></tr>
+          <tr><td>S4</td><td class="num">33982</td><td><span class="st"><i class="dot green"></i>En service</span></td><td>Cité une seule fois, le 04/11 à 11:36, lors de la coupure de la sortie 2.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="facts">
+      <li><b>Le module S1 explique le plafond à 225 kW.</b> La borne est configurée à 300 kW mais n'a jamais dépassé 225,3 kW en 30 jours, même quand le véhicule demandait plus : 3 modules de 75 kW actifs sur 4.</li>
+      <li><b>Les logs ne numérotent pas les modules comme l'armoire.</b> Ils écrivent « Stack1 (SN=34301) » pour le module qui est physiquement en S3. Se fier au numéro de série, pas au numéro de stack des logs.</li>
+      <li><b>Les codes hexadécimaux sont des masques d'état internes aux modules.</b> Leur signification bit par bit n'est pas dans le manuel public : elle est à demander au support alpitronic.</li>
+    </ul>
+    <div class="note warn"><span><b>Vu de face, porte ouverte :</b> les emplacements se lisent S4, S3, S2, S1 de gauche à droite. S1 est le module le plus à droite.</span></div>
+  </div>
+
+  <div class="card-sec">
+    <div class="sec-t">Où regarder (manuel, tableaux 6 et 12, chapitre 2.5.1)</div>
+    <dl class="kv">
+      <dt>-TB2 à -TB5</dt><dd>Modules de puissance (Power-Stacks), 75 kW chacun, 95 kg, montage enfichable</dd>
+      <dt>-QA1 à -QA4</dt><dd>Disjoncteurs 125 A tripolaires, un par module</dd>
+      <dt>4 LED</dt><dd>Indication d'état en façade de chaque module (manuel, figure 18)</dd>
+      <dt>Bornes AC et DC</dt><dd>Couple de serrage 15 Nm, section minimale 35 mm²</dd>
+      <dt>Configure Stacks</dt><dd>Page de l'interface de diagnostic de la borne qui associe chaque numéro de série à son emplacement</dd>
+    </dl>
+  </div>
+
+  <div class="card-sec">
+    <div class="sec-t">Contrôles sur S1 (SN 33985)</div>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="c1"><span><b>LED du module S1</b> : relever leur état. À faire en premier, avant la mise hors tension.</span></label>
+      <label class="chk"><input type="checkbox" id="c2"><span><b>Disjoncteur du module S1</b> (un des -QA1 à -QA4) : enclenché ou non. Le manuel cite un disjoncteur ouvert comme cause d'un module qui ne démarre pas.</span></label>
+      <label class="chk"><input type="checkbox" id="c6"><span><b>Étiquette du module S1</b> : confirmer le numéro de série 33985.</span></label>
+      <label class="chk"><input type="checkbox" id="c7"><span><b>Connexions du module S1</b>, hors tension : alimentation AC, sortie DC, liaison de communication, enfichage correct du module.</span></label>
+      <label class="chk"><input type="checkbox" id="c8"><span><b>Page « Configure Stacks »</b> après remise sous tension : regarder si le 33985 apparaît dans « Unsorted Stacks ».</span></label>
+    </div>
+  </div>
+
+  <div class="card-sec">
+    <div class="sec-t">Contrôles sur S3 (SN 34301)</div>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="c3"><span><b>LED du module S3</b> : relever leur état, avant la mise hors tension.</span></label>
+      <label class="chk"><input type="checkbox" id="c4"><span><b>Ventilation</b> : filtres propres et intacts, sorties d'air dégagées.</span></label>
+      <label class="chk"><input type="checkbox" id="c5"><span><b>Connexions AC et DC du module S3</b>, hors tension : serrage à 15 Nm, traces de chauffe.</span></label>
+    </div>
+  </div>
+
+  <div class="card-sec">
+    <div class="sec-t">Selon ce que vous trouvez</div>
+    <p class="hint">Touchez la ligne qui correspond à votre constat pour la marquer.</p>
+    <div class="outs" data-group="o3">
+      <button type="button" class="out" aria-pressed="false" data-k="o3a"><span class="if">S1 : son disjoncteur est ouvert</span><span class="then">Chercher pourquoi il a déclenché avant de le réenclencher, puis vérifier que le module réapparaît dans « Configure Stacks ».</span></button>
+      <button type="button" class="out" aria-pressed="false" data-k="o3b"><span class="if">S1 : le 33985 réapparaît dans « Unsorted Stacks »</span><span class="then">Le glisser sur l'emplacement Stack 1 et valider la configuration. Surveiller ensuite que la borne dépasse 225 kW.</span></button>
+      <button type="button" class="out" aria-pressed="false" data-k="o3c"><span class="if">S1 : alimenté mais toujours invisible</span><span class="then">Module ou liaison de communication en défaut. Échange du module selon les instructions de réparation alpitronic. Prévoir un moyen de levage (95 kg).</span></button>
+      <button type="button" class="out" aria-pressed="false" data-k="o3d"><span class="if">S3 : le module 34301 affiche un défaut</span><span class="then">Transmettre l'état des LED et les codes relevés au support alpitronic. Échange du module si le support le confirme.</span></button>
+      <button type="button" class="out" aria-pressed="false" data-k="o3e"><span class="if">S3 : rien d'anormal sur place</span><span class="then">Le défaut est intermittent. Garder le module en service et le signaler au support alpitronic avec l'archive de diagnostic.</span></button>
+    </div>
+  </div>
+
+  <details>
+    <summary>Extraits de logs (résumés)</summary>
+<pre class="code">Page « Configure Stacks » de la borne, relevée le 27/11/2026 :
+  Stack 4 = 33982 · Stack 3 = 34301 · Stack 2 = 35228 · Stack 1 = vide · Unsorted Stacks = vide
+
+2026-11-17 15:56 [CCS0] [error]   Stack1 (SN=34301): error2 = 0x000a0000
+2026-11-17 15:56 [CCS0] [error]   Stack Error: charging stopped
+2026-11-19 07:09 [CCS0] [warning] Stack2 (SN=35228): warning = 0x00000060
+2026-11-19 07:09 [CCS0] [warning] Stack2 (SN=35228): warning = 0x00000040
+2026-11-26 10:50 [CCS0] [warning] Stack1 (SN=34301): warning = 0x00000060
+2026-11-26 16:21 [CCS0] [warning] Stack1 (SN=34301): warning = 0x00000060
+Puissance maximale observée : 225.3 kW (limite borne x tension = 225 kW sur 914 mesures)
+Numéros de série cités dans les logs : 34301, 35228, 33982. Le 33985 n'y figure pas.</pre>
+  </details>
+</section>
+
+<!-- PIÈCES ET OUTILLAGE -->
+<section class="card" id="pieces">
+  <div class="card-h"><h2>Pièces et outillage</h2></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Pièce</th><th>Référence</th><th>Pour</th><th>État</th></tr></thead>
+      <tbody>
+        <tr><td>Parafoudre DEHNvap EMOB</td><td>DVA EMOB 3P 255 FM, DEHN 900 385. Variante M : 900 585.</td><td>Intervention 2</td><td><span class="tag todo">À confirmer sur l'étiquette</span></td></tr>
+        <tr><td>Fusibles de sortie DC -FC2</td><td>Non indiquée dans le manuel. À relever sur les fusibles en place.</td><td>Intervention 1</td><td><span class="tag todo">À relever</span></td></tr>
+        <tr><td>Contacteurs DC -QB3.1, -QB3.2</td><td>Non indiquée dans le manuel. À relever sur place.</td><td>Intervention 1</td><td><span class="tag todo">À relever</span></td></tr>
+        <tr><td>Câble de charge CCS, sortie 2</td><td>Configuration de la borne : 500 A, 1000 V, non refroidi.</td><td>Intervention 1, si câble en cause</td><td><span class="tag todo">Selon constat</span></td></tr>
+        <tr><td>Module de puissance 75 kW</td><td>Power-Stack alpitronic, à commander auprès d'alpitronic.</td><td>Intervention 3 : S1 (SN 33985) si échange, S3 (SN 34301) selon avis du support</td><td><span class="tag todo">Selon constat</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-sec">
+    <div class="sec-t">Outillage</div>
+    <ul class="facts">
+      <li>Vérificateur d'absence de tension et multimètre adaptés à 1000 V DC</li>
+      <li>Mégohmmètre pour l'isolement des broches DC</li>
+      <li>Clé dynamométrique (15 Nm sur les bornes des modules)</li>
+      <li>Bracelet ESD</li>
+      <li>Clé de la borne (demi-cylindre)</li>
+      <li>Moyen de levage pour un module de 95 kg, si échange</li>
+      <li>Ordinateur et câble Ethernet pour le port de service <span class="mono">-XF1</span></li>
+    </ul>
+  </div>
+  <div class="card-sec">
+    <div class="sec-t">Support alpitronic</div>
+    <p>Le manuel demande de consulter le support avant toute réparation, et de lui demander les instructions de réparation.</p>
+    <dl class="kv">
+      <dt>Support</dt><dd>support@hypercharger.it · +39 0471 1961 333 · du lundi au vendredi, 08:00 à 12:00 et 13:00 à 17:00</dd>
+      <dt>Pièces</dt><dd>sales@hypercharger.it</dd>
+    </dl>
+    <div class="note info"><span><b>À joindre au ticket :</b> l'archive de diagnostic du 27/11/2026 (<span class="mono">20261127T083831Z_HYC_300_22BZ2980B_diagnostics.tar.gz</span>) une capture de la page « Configure Stacks » et les numéros de série des modules (S1 : 33985, S3 : 34301).</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Sources : logs de diagnostic de la borne (28/10 au 27/11/2026), manuel alpitronic « hypercharger HYC_150 / HYC_300, Operation Instructions and Installation Guide, Hardware » version 2-2 (matériel version 4) et sa version 2-4 pour les chapitres dépannage, maintenance et réparation, fiches techniques DEHN.</p>
+  <p>Les repères de composants viennent du manuel générique : vérifier qu'ils correspondent au schéma de cette borne. Les cases cochées sont enregistrées sur cet appareil uniquement.</p>
+  <button type="button" class="btn" id="reset">Tout décocher</button>
+</footer>
+
+</div>
+<script>
+(function(){
+  var KEY='evimo-fiche-hyc300-22BZ2980B';
+  var state={};
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+  var boxes=[].slice.call(document.querySelectorAll('.chk input'));
+  var outs=[].slice.call(document.querySelectorAll('.out'));
+  var done=document.getElementById('done'), total=document.getElementById('total');
+  total.textContent=boxes.length;
+  function count(){ done.textContent=boxes.filter(function(b){return b.checked;}).length; }
+  boxes.forEach(function(b){
+    if(state[b.id]) b.checked=true;
+    b.addEventListener('change',function(){ state[b.id]=b.checked; save(); count(); });
+  });
+  outs.forEach(function(o){
+    if(state[o.dataset.k]) o.setAttribute('aria-pressed','true');
+    o.addEventListener('click',function(){
+      var on=o.getAttribute('aria-pressed')!=='true';
+      o.setAttribute('aria-pressed',on?'true':'false');
+      state[o.dataset.k]=on; save();
+    });
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    state={}; save();
+    boxes.forEach(function(b){b.checked=false;});
+    outs.forEach(function(o){o.setAttribute('aria-pressed','false');});
+    count();
+  });
+  count();
+})();
+</script>
+</body>
+</html>
